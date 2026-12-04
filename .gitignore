@@ -1,7 +1,0 @@
-# OS and editor files
-.DS_Store
-.idea/
-.vscode/
-
-# Vercel
-.vercel
