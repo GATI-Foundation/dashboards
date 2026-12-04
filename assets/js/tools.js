@@ -8,6 +8,7 @@
      "live"      updated on a schedule (news tracker)
      "snapshot"  dated extract
      "official"  compiled from official and published sources
+     "beta"      public but still being tested (versions only)
      "soon"      placeholder for a tool still in development. Leave url empty:
                  the row shows "Coming soon" and nothing links out. When the
                  tool goes live, add its url and change the status.
@@ -18,15 +19,37 @@ window.GATI_TOOLS = [
     lens: "Demand",
     question: "Where are employers hiring?",
     title: "Labour Demand Dashboard",
-    url: "https://job-demand-dashboard.vercel.app/",
+    url: "https://job-demand-dashboard.vercel.app/",      /* main link: the current StepStone version */
     icon: "bars",
-    summary: "Job postings from German employers, classified to ISCO-08 occupations and ISIC Rev.4 employer sectors. Covers healthcare, hospitality, logistics and construction, with views by role, region, employer and visa signal.",
+    summary: "German job postings classified to ISCO-08 occupations, with views by sector, role, region, employer and visa signal. Available in versions built on different data sources, so results can be compared sector by sector.",
     facts: [
-      ["Coverage", "Germany, 4 sectors"],
-      ["Source", "StepStone Germany job postings"],
-      ["Period", "Postings 6 May to 18 Jun 2026"]
+      ["Coverage", "Germany, by sector and state"],
+      ["Sources", "StepStone Germany, Bundesagentur f\u00fcr Arbeit (BA)"]
     ],
-    status: "snapshot"
+    /* Versions of this tool. Each version carries its own status and link,
+       so the row shows no single status or "Open tool" button. Each becomes a sub-row under the tool.
+       status takes the same values as a tool, plus "beta".
+       Leave url empty with status "soon" for a version still in development. */
+    versions: [
+      {
+        name: "StepStone",
+        note: "Job postings from StepStone Germany, 6 May to 18 Jun 2026, also classified to ISIC Rev.4 employer sectors. Covers healthcare, hospitality, logistics and construction.",
+        url: "https://job-demand-dashboard.vercel.app/",
+        status: "snapshot"
+      },
+      {
+        name: "Bundesagentur f\u00fcr Arbeit (BA)",
+        note: "Job postings from the Federal Employment Agency's Jobb\u00f6rse, coded from KldB 2010 to ISCO-08 and mapped to German states. Same structure as the StepStone version.",
+        url: "https://beta-job-demand-version.vercel.app/germany.html",
+        status: "beta"
+      },
+      {
+        name: "StepStone and BA combined",
+        note: "Both sources in one view, so commercial postings can be read against official job-board data.",
+        url: "",                                         /* PLACEHOLDER: add the live URL at launch */
+        status: "soon"
+      }
+    ]
   },
   {
     id: "supply",
