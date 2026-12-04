@@ -24,28 +24,10 @@
     live:     ["status-live", "Updated every weekday"],
     snapshot: ["status-snapshot", "Dated snapshot"],
     official: ["status-official", "Official and published sources"],
-    beta:     ["status-beta", "Beta, in testing"],
     soon:     ["status-soon", "In development"]
   };
   var EXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
-
-  /* sub-rows for a tool that comes in several versions (for example by data source) */
-  function versionsHtml(t) {
-    if (!t.versions || !t.versions.length) return "";
-    return '<div class="versions"><span class="ver-head">Versions</span><ol>' +
-      t.versions.map(function (v) {
-        var vs = !v.url || v.status === "soon";
-        var vst = STATUS[vs ? "soon" : v.status] || STATUS.official;
-        var go = vs
-          ? '<span class="ver-go ver-soon" aria-disabled="true">Coming soon</span>'
-          : '<a class="ver-go" href="' + esc(v.url) + '" target="_blank" rel="noopener" ' +
-              'aria-label="Open the ' + esc(v.name) + ' version of the ' + esc(t.title) + ' in a new tab">Open ' + EXT + '</a>';
-        return '<li class="ver' + (vs ? " is-soon" : "") + '">' +
-          '<div class="ver-main"><b>' + esc(v.name) + '</b><span>' + esc(v.note) + '</span></div>' +
-          '<span class="status ' + vst[0] + '">' + vst[1] + '</span>' + go + '</li>';
-      }).join("") + '</ol></div>';
-  }
 
   /* ---- pathway strip ---- */
   var pw = document.getElementById("pathway");
@@ -69,8 +51,7 @@
     }).join("");
     var title = soon ? esc(t.title)
       : '<a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title) + '</a>';
-    var multi = t.versions && t.versions.length;
-    var action = multi ? "" : soon
+    var action = soon
       ? '<span class="btn btn-soon tool-go" aria-disabled="true">' + CLOCK + 'Coming soon</span>'
       : '<a class="btn btn-teal tool-go" href="' + esc(t.url) + '" target="_blank" rel="noopener" ' +
           'aria-label="Open ' + esc(t.title) + ' in a new tab">Open tool ' + EXT + '</a>';
@@ -82,10 +63,9 @@
         '<p>' + esc(t.summary) + '</p>' +
       '</div>' +
       '<dl class="facts">' + facts +
-        (multi ? "" : '<div><dt>Status</dt><dd><span class="status ' + st[0] + '">' + st[1] + '</span></dd></div>') +
+        '<div><dt>Status</dt><dd><span class="status ' + st[0] + '">' + st[1] + '</span></dd></div>' +
       '</dl>' +
       action +
-      versionsHtml(t) +
     '</li>';
   }).join("");
 
@@ -94,16 +74,8 @@
   if (ft) ft.innerHTML = TOOLS.map(function (t) {
     return isSoon(t)
       ? '<li><span class="foot-soon">' + esc(t.title) + ' <em>Coming soon</em></span></li>'
-      : '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title) + '</a>' + footVersions(t) + '</li>';
+      : '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(t.title) + '</a></li>';
   }).join("");
-  function footVersions(t) {
-    if (!t.versions || !t.versions.length) return "";
-    return '<ul class="foot-sub">' + t.versions.map(function (v) {
-      return (!v.url || v.status === "soon")
-        ? '<li><span class="foot-soon">' + esc(v.name) + ' <em>Coming soon</em></span></li>'
-        : '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.name) + '</a></li>';
-    }).join("") + '</ul>';
-  }
 
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
